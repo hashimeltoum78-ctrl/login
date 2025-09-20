@@ -1,0 +1,149 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="./img/insta-fav.ico" />
+  <title>Instagram clone (contact test)</title>
+  <style>
+    /* Minimal inline styles so the page looks reasonable for testing.
+       You can remove this if you already have style.css. */
+    body { font-family: Arial, sans-serif; background:#fafafa; color:#111; margin:0; padding:20px; }
+    .flex { display:flex; }
+    .direction-column { flex-direction:column; }
+    .align-items-center { align-items:center; }
+    .justify-content-center { justify-content:center; }
+    main { max-width:980px; margin:30px auto; }
+    #auth { width:360px; margin:0 auto; }
+    .panel { background:#fff; border:1px solid #dbdbdb; padding:20px; margin-bottom:12px; text-align:center; border-radius:4px; }
+    form input { width:100%; padding:10px; margin:8px 0; box-sizing:border-box; }
+    button { width:100%; padding:10px; margin-top:8px; background:#3897f0; color:#fff; border:none; border-radius:4px; cursor:pointer; }
+    .or { color:#999; font-weight:bold; }
+    footer { text-align:center; margin-top:16px; color:#999; font-size:12px; }
+    .sr-only { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  </style>
+</head>
+<body>
+  <main class="flex align-items-center justify-content-center">
+    <section id="mobile" class="flex" aria-hidden="true">
+      <!-- left side for mockups (empty for now) -->
+    </section>
+
+    <!-- AUTH panel (we replaced login with a safe contact/test form) -->
+    <section id="auth" class="flex direction-column">
+      <div class="panel login flex direction-column">
+        <h1 title="Instagram" class="flex justify-content-center" style="margin:0 0 12px 0;">
+          <img src="./img/instagram-logo.png" alt="Instagram logo" title="Instagram logo" style="height:46px;" />
+        </h1>
+
+        <!-- SAFE contact/test form -->
+        <form id="contactForm">
+          <label for="name" class="sr-only">Name</label>
+          <input id="name" name="name" placeholder="Your name" autocomplete="name" />
+
+          <label for="message" class="sr-only">Message</label>
+          <input id="message" name="message" placeholder="Your message" />
+
+          <button type="submit">Send</button>
+        </form>
+
+        <div class="flex separator align-items-center" style="margin-top:12px;">
+          <span style="flex:1; height:1px; background:#eee;"></span>
+          <div class="or" style="padding:0 12px;">OR</div>
+          <span style="flex:1; height:1px; background:#eee;"></span>
+        </div>
+
+        <div class="login-with-fb flex direction-column align-items-center" style="margin-top:12px;">
+          <div>
+            <img alt="" style="height:18px; vertical-align:middle;" />
+            <a href="#" style="margin-left:8px; color:#385185; text-decoration:none;">Log in with Facebook</a>
+          </div>
+          <a href="#" style="display:block; margin-top:8px; color:#3897f0; text-decoration:none;">Forgot password?</a>
+        </div>
+      </div>
+
+      <div class="panel register flex justify-content-center">
+        <p style="margin:0;">Don't have an account?</p>
+        <a href="#" style="display:block; color:#3897f0; text-decoration:none; margin-top:8px;">Sign up</a>
+      </div>
+
+      <div class="app-download flex direction-column align-items-center">
+        <p>Get the app.</p>
+        <div class="flex justify-content-center" style="gap:8px;">
+          <img src="./img/apple-button.png" alt="Apple Store logo" title="Apple Store logo" style="height:36px;" />
+          <img src="./img/googleplay-button.png" alt="Google Play logo" title="Google Play logo" style="height:36px;" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <ul style="list-style:none; padding:0; margin:0 0 8px 0; display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+      <li><a href="#">ABOUT</a></li>
+      <li><a href="#">HELP</a></li>
+      <li><a href="#">PRESS</a></li>
+      <li><a href="#">API</a></li>
+      <li><a href="#">CAREERS</a></li>
+      <li><a href="#">PRIVACY</a></li>
+      <li><a href="#">TERMS</a></li>
+      <li><a href="#">LOCATIONS</a></li>
+      <li><a href="#">TOP ACCOUNTS</a></li>
+      <li><a href="#">HASHTAGS</a></li>
+      <li><a href="#">LANGUAGE</a></li>
+    </ul>
+    <p style="margin:8px 0 0 0;">© 2020 Instagram from Facebook</p>
+  </footer>
+
+  <!-- ====== Telegram send script (paste before </body>) ======
+       IMPORTANT:
+       - Replace YOUR_BOT_TOKEN with the token you got from @BotFather
+       - Replace YOUR_CHAT_ID with your chat id
+       - Do NOT use this to collect other people's passwords or sensitive info.
+  -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("contactForm");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const name = (document.getElementById("name") || {}).value || "No name";
+        const message = (document.getElementById("message") || {}).value || "No message";
+
+        const text = `📩 New Contact Form Submission\nName: ${name}\nMessage: ${message}`;
+
+        // === REPLACE THESE VALUES ===
+        const token = "8262013168:AAGTs34tkjvZpQcnrb8nRNf6Xonv9iXnKMg";
+        const chatId = "7282207387";
+        // ===========================
+
+        if (!token || token === "YOUR_BOT_TOKEN" || !chatId || chatId === "YOUR_CHAT_ID") {
+          alert("Please set your Telegram BOT token and CHAT ID inside the script before testing.");
+          return;
+        }
+
+        try {
+          const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chatId, text })
+          });
+          const data = await resp.json();
+          if (data.ok) {
+            alert("Sent! Check your Telegram.");
+            form.reset();
+          } else {
+            console.error("Telegram API error:", data);
+            alert("Failed to send. See console for details.");
+          }
+        } catch (err) {
+          console.error("Network error:", err);
+          alert("Network error. See console for details.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
